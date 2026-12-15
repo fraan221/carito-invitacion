@@ -140,7 +140,7 @@ describe('RSVP Component', () => {
   })
 
   it('renders extended 31 de Diciembre de 2026 deadline for second-wave codes', async () => {
-    window.location.search = '?g=sra-ana'
+    window.location.search = '?g=ana-mendiondo'
     vi.mocked(api.validateGroup).mockResolvedValue({ valid: true, maxPersonas: 3 })
 
     render(<RSVP />)

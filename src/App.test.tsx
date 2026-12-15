@@ -101,7 +101,7 @@ describe('App Integration & Sections', () => {
     expect(contextSpy).not.toHaveBeenCalled()
   })
 
-  it.each(['plomero', 'correntino', 'sra-ana', 'tradicion'])(
+  it.each(['pablo-chavez', 'roberto-ruiz-dias', 'ana-mendiondo', 'candela-gomez'])(
     'displays 31 de Diciembre de 2026 deadline for extended group code %s',
     (groupCode) => {
       window.location.search = `?g=${groupCode}`
@@ -121,7 +121,7 @@ describe('App Integration & Sections', () => {
     act(() => {
       window.dispatchEvent(
         new CustomEvent('rsvp:code_validated', {
-          detail: { code: 'plomero', maxPersonas: 4 },
+          detail: { code: 'pablo-chavez', maxPersonas: 4 },
         })
       )
     })
