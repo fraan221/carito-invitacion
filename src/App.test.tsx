@@ -101,7 +101,13 @@ describe('App Integration & Sections', () => {
     expect(contextSpy).not.toHaveBeenCalled()
   })
 
-  it.each(['pablo-chavez', 'roberto-ruiz-dias', 'ana-mendiondo', 'candela-gomez'])(
+  it.each([
+    'pablo-chavez',
+    'roberto-ruiz-dias',
+    'ana-mendiondo',
+    'candela-gomez',
+    'graciela-carrizo',
+  ])(
     'displays 31 de Diciembre de 2026 deadline for extended group code %s',
     (groupCode) => {
       window.location.search = `?g=${groupCode}`
