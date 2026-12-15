@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { validateGroup, submitRSVP } from "../api";
 import type { RSVPData } from "../types";
+import { getRsvpDeadline } from "../utils/rsvpDeadline";
 import StarBorder from "./StarBorder";
 import styles from "./RSVP.module.css";
 
@@ -15,14 +16,10 @@ interface RSVPProps {
   rsvpDeadline?: string;
 }
 
-const DEFAULT_RSVP_DEADLINE = "20 de Diciembre de 2026";
-
 export default function RSVP({
   groupCode,
-  rsvpDeadline = DEFAULT_RSVP_DEADLINE,
+  rsvpDeadline,
 }: RSVPProps) {
-  const cleanRsvpDeadline = rsvpDeadline?.trim() || DEFAULT_RSVP_DEADLINE;
-
   // Read ?g= from window.location.search if not passed as prop
   const initialCode = (
     groupCode ??
@@ -32,6 +29,8 @@ export default function RSVP({
   ).trim().toLowerCase();
 
   const [code, setCode] = useState(initialCode);
+  const cleanRsvpDeadline =
+    rsvpDeadline?.trim() || getRsvpDeadline(code).long;
   const [loadingValidation, setLoadingValidation] = useState(Boolean(initialCode));
   const [isValidGroup, setIsValidGroup] = useState(false);
   const [maxPersonas, setMaxPersonas] = useState(1);

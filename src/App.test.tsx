@@ -1,12 +1,22 @@
-import { render, screen } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import App from './App'
 
 describe('App Integration & Sections', () => {
+  const originalLocation = window.location
+
   beforeEach(() => {
     vi.restoreAllMocks()
+    Object.defineProperty(window, 'location', {
+      value: {
+        ...originalLocation,
+        search: '',
+      },
+      writable: true,
+      configurable: true,
+    })
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: false,
       media: query,
@@ -17,6 +27,14 @@ describe('App Integration & Sections', () => {
       removeEventListener: vi.fn(),
       dispatchEvent: vi.fn(),
     }))
+  })
+
+  afterEach(() => {
+    Object.defineProperty(window, 'location', {
+      value: originalLocation,
+      writable: true,
+      configurable: true,
+    })
   })
 
   it('renders all 9 sections in continuous scroll order', () => {
@@ -81,5 +99,34 @@ describe('App Integration & Sections', () => {
 
     expect(registerSpy).not.toHaveBeenCalled()
     expect(contextSpy).not.toHaveBeenCalled()
+  })
+
+  it.each(['plomero', 'correntino', 'sra-ana', 'tradicion'])(
+    'displays 31 de Diciembre de 2026 deadline for extended group code %s',
+    (groupCode) => {
+      window.location.search = `?g=${groupCode}`
+      render(<App />)
+
+      expect(screen.getByText(/31 de Diciembre de 2026/i)).toBeInTheDocument()
+      expect(screen.getByText(/31\/12\/2026/i)).toBeInTheDocument()
+    }
+  )
+
+  it('updates deadline dynamically when an extended code is validated manually', () => {
+    window.location.search = ''
+    render(<App />)
+
+    expect(screen.getByText(/20 de Diciembre de 2026/i)).toBeInTheDocument()
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent('rsvp:code_validated', {
+          detail: { code: 'plomero', maxPersonas: 4 },
+        })
+      )
+    })
+
+    expect(screen.getByText(/31 de Diciembre de 2026/i)).toBeInTheDocument()
+    expect(screen.getByText(/31\/12\/2026/i)).toBeInTheDocument()
   })
 })

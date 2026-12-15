@@ -139,6 +139,17 @@ describe('RSVP Component', () => {
     })
   })
 
+  it('renders extended 31 de Diciembre de 2026 deadline for second-wave codes', async () => {
+    window.location.search = '?g=sra-ana'
+    vi.mocked(api.validateGroup).mockResolvedValue({ valid: true, maxPersonas: 3 })
+
+    render(<RSVP />)
+
+    await waitFor(() => {
+      expect(screen.getByText(/31 de Diciembre de 2026/i)).toBeInTheDocument()
+    })
+  })
+
   it('hides companions field when cantidad = 1, shows it when cantidad > 1', async () => {
     window.location.search = '?g=familia-perez'
     vi.mocked(api.validateGroup).mockResolvedValue({ valid: true, maxPersonas: 3 })
