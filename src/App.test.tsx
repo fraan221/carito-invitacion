@@ -107,6 +107,7 @@ describe('App Integration & Sections', () => {
     'ana-mendiondo',
     'candela-gomez',
     'graciela-carrizo',
+    'rosa-ruiz',
   ])(
     'displays 31 de Diciembre de 2026 deadline for extended group code %s',
     (groupCode) => {

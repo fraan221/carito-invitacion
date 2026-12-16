@@ -19,6 +19,7 @@ const EXTENDED_DEADLINE_GROUPS = new Set([
   'ana-mendiondo',
   'candela-gomez',
   'graciela-carrizo',
+  'rosa-ruiz',
 ])
 
 export function getRsvpDeadline(groupCode?: string | null): RsvpDeadline {
